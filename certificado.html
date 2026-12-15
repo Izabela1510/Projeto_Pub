@@ -39,7 +39,7 @@
   <script>
     (function(){
       var u = localStorage.getItem('pub_user');
-      if(!u){ window.location.href='login.html?next=certificado.html'; }
+      if(!u){ window.location.href='cadastro.html?next=certificado.html'; }
     })();
   </script>
 
@@ -127,7 +127,7 @@
         document.getElementById('c-pct').textContent = p+'%';
       }
     });
-    function logoutUSP(){ localStorage.removeItem('pub_user'); window.location.href='login.html'; }
+    function logoutUSP(){ localStorage.removeItem('pub_user'); window.location.href='cadastro.html'; }
   </script>
 </body>
 </html>

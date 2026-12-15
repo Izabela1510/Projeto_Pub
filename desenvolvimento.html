@@ -48,7 +48,7 @@
 
   <!-- Auth guard -->
   <script>
-    (function(){ var u=localStorage.getItem('pub_user'); if(!u){ window.location.href='login.html?next=desenvolvimento.html'; } })();
+    (function(){ var u=localStorage.getItem('pub_user'); if(!u){ window.location.href='cadastro.html?next=desenvolvimento.html'; } })();
   </script>
 
   <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm fixed-top">
@@ -140,7 +140,7 @@
       var u=JSON.parse(localStorage.getItem('pub_user')||'null');
       if(u){ var b=document.getElementById('usp-bar'); b.style.display='flex'; document.getElementById('usp-nome').textContent=u.nome; document.getElementById('usp-email').textContent=u.email; }
     });
-    function logoutUSP(){ localStorage.removeItem('pub_user'); window.location.href='login.html'; }
+    function logoutUSP(){ localStorage.removeItem('pub_user'); window.location.href='cadastro.html'; }
     const T=10; const D=new Set(JSON.parse(localStorage.getItem('pub_prog')||'[]'));
     function render(){
       const n=D.size,p=Math.round(n/T*100);

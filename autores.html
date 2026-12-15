@@ -15,7 +15,7 @@
 <body>
   <!-- Auth guard: só usuário logado acessa -->
   <script>
-    (function(){ if(!localStorage.getItem('pub_user')){ window.location.href='login.html?next='+encodeURIComponent(location.pathname.split('/').pop()); } })();
+    (function(){ if(!localStorage.getItem('pub_user')){ window.location.href='cadastro.html?next='+encodeURIComponent(location.pathname.split('/').pop()); } })();
   </script>
 
 

@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cadastro — Pipeline de Exoma</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body { padding-top: 70px; font-family: "Inter", sans-serif; background-color: #f8f9fa; }
+    .nav-link { font-weight: 500; margin: 0 .7rem; color: #333; }
+    .nav-link:hover { color: #007bff; }
+    .cad-card { background:#fff; border-radius:20px; box-shadow:0 4px 20px rgba(0,0,0,.1); padding:2.2rem 2.5rem; max-width:520px; margin:2rem auto; }
+    @media (max-width:576px){ .cad-card { padding:1.6rem 1.2rem; margin:1rem .5rem; } }
+    .logo-badge { display:inline-flex; align-items:center; gap:8px; background:#003B6F; color:white; padding:8px 18px; border-radius:100px; font-size:14px; font-weight:700; margin-bottom:1rem; }
+    .cad-title { font-size:24px; font-weight:800; color:#0d1b2a; margin-bottom:.3rem; }
+    .cad-sub { font-size:14px; color:#666; margin-bottom:1.4rem; }
+    .abas { display:flex; gap:6px; background:#f0f0ec; padding:4px; border-radius:10px; margin-bottom:1.2rem; }
+    .abas button { flex:1; border:0; background:transparent; padding:9px; border-radius:7px; font-weight:600; font-size:14px; color:#555; cursor:pointer; }
+    .abas button.ativa { background:#fff; color:#003B6F; box-shadow:0 1px 4px rgba(0,0,0,.1); }
+    .form-label { font-size:13px; font-weight:600; color:#333; margin-bottom:.25rem; }
+    .btn-azul { width:100%; background:#003B6F; color:#fff; border:0; padding:13px; border-radius:10px; font-weight:700; font-size:15px; transition:background .2s; }
+    .btn-azul:hover:not(:disabled) { background:#002850; }
+    .btn-azul:disabled { opacity:.6; cursor:wait; }
+    .aceite { font-size:12.5px; color:#555; line-height:1.5; }
+    .voltar { display:block; text-align:center; margin-top:1.2rem; font-size:13px; color:#888; text-decoration:none; }
+    .voltar:hover { color:#333; }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm fixed-top">
+    <div class="container justify-content-center">
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="desenvolvimento.html">Desenvolvimento</a></li>
+          <li class="nav-item"><a class="nav-link" href="referencia.html">Referências</a></li>
+          <li class="nav-item"><a class="nav-link" href="autores.html">Autores</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div style="background:#003B6F;color:white;padding:9px 1.5rem;font-size:13px;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;">
+    💬 Dúvidas?
+    <a href="https://groups.google.com/a/usp.br/g/abp.aeg" target="_blank" rel="noopener" style="color:#F2C94C;font-weight:700;text-decoration:none;">✉️ Google Groups →</a>
+  </div>
+
+  <div class="cad-card">
+    <div class="text-center">
+      <div class="logo-badge">🎓 Pipeline de Exoma — USP</div>
+      <div class="cad-title">Cadastro</div>
+      <div class="cad-sub">Use seu e-mail da USP para acessar o curso</div>
+    </div>
+
+    <div id="aviso-teste" class="alert alert-warning small" style="display:none">
+      ⚠️ <strong>Modo de teste:</strong> o cadastro fica salvo apenas neste navegador e o e-mail não é confirmado.
+    </div>
+    <div id="msg" class="alert alert-danger small" role="alert" style="display:none"></div>
+
+    <div class="abas" id="abas">
+      <button type="button" id="aba-cadastro" class="ativa">Primeiro acesso</button>
+      <button type="button" id="aba-entrar">Já tenho cadastro</button>
+    </div>
+
+    <!-- 1) Cadastro -->
+    <form id="form-cadastro" novalidate>
+      <div class="mb-3">
+        <label class="form-label" for="c-nome">Nome completo</label>
+        <input class="form-control" id="c-nome" type="text" autocomplete="name" maxlength="150" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label" for="c-email">E-mail USP</label>
+        <input class="form-control" id="c-email" type="email" autocomplete="email" placeholder="nome@usp.br" maxlength="200" required>
+      </div>
+      <div class="row g-3 mb-3">
+        <div class="col-12 col-sm-6">
+          <label class="form-label" for="c-numero">Número USP <span class="text-muted fw-normal">(opcional)</span></label>
+          <input class="form-control" id="c-numero" type="text" inputmode="numeric" maxlength="10">
+        </div>
+        <div class="col-12 col-sm-6">
+          <label class="form-label" for="c-vinculo">Vínculo</label>
+          <select class="form-select" id="c-vinculo" required>
+            <option value="">Selecione…</option>
+            <option>Aluno de graduação</option>
+            <option>Pós-graduando</option>
+            <option>Docente</option>
+            <option>Servidor</option>
+            <option>Outro</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-check mb-3 aceite">
+        <input class="form-check-input" type="checkbox" id="c-aceite">
+        <label class="form-check-label" for="c-aceite">Concordo que meu nome, e-mail USP e meu progresso no curso sejam armazenados para controle de acesso e emissão do certificado.</label>
+      </div>
+      <button class="btn-azul" type="submit">Cadastrar e acessar</button>
+    </form>
+
+    <!-- 2) Já tenho cadastro -->
+    <form id="form-entrar" novalidate style="display:none">
+      <div class="mb-3">
+        <label class="form-label" for="e-email">E-mail USP cadastrado</label>
+        <input class="form-control" id="e-email" type="email" autocomplete="email" placeholder="nome@usp.br" maxlength="200" required>
+      </div>
+      <button class="btn-azul" type="submit">Entrar</button>
+    </form>
+
+    <!-- 3) Código de confirmação (só quando existe API) -->
+    <form id="form-codigo" novalidate style="display:none">
+      <p class="small text-muted">Enviamos um código de 6 dígitos para <strong id="k-email"></strong>. Digite-o abaixo.</p>
+      <div class="mb-3">
+        <label class="form-label" for="k-codigo">Código</label>
+        <input class="form-control" id="k-codigo" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required>
+      </div>
+      <button class="btn-azul" type="submit">Confirmar</button>
+      <button class="btn btn-link btn-sm w-100 mt-2" type="button" id="reenviar">Reenviar código</button>
+    </form>
+
+    <a class="voltar" href="index.html">← Voltar para a Home</a>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+  (function () {
+    'use strict';
+    var API = (window.PUB_API_URL || '').replace(/\/+$/, '');          // vazio = modo de teste
+    var EMAIL_USP = /^[^\s@]+@([a-z0-9-]+\.)*usp\.br$/i;               // só e-mails terminados em usp.br
+    var estado = { email: '' };
+
+    window.irPara = window.irPara || function (url) { window.location.href = url; };
+
+    // Só aceita "nome-de-arquivo.html" (evita redirecionar para outro site ou javascript:)
+    function destino() {
+      var n = new URLSearchParams(window.location.search).get('next') || '';
+      var ok = /^[a-z0-9_-]+\.html$/i.test(n) && !/^(cadastro|login)\.html$/i.test(n);
+      return ok ? n : 'desenvolvimento.html';
+    }
+    function $(id) { return document.getElementById(id); }
+    function valor(id) { return $(id).value.trim(); }
+    function erro(msg) { var m = $('msg'); m.textContent = msg; m.style.display = 'block'; }
+    function limpar() { $('msg').style.display = 'none'; }
+    function ocupado(flag) {
+      var bs = document.querySelectorAll('button[type="submit"]');
+      for (var i = 0; i < bs.length; i++) bs[i].disabled = flag;
+    }
+    function mostrar(qual) {
+      limpar();
+      $('form-cadastro').style.display = qual === 'cadastro' ? 'block' : 'none';
+      $('form-entrar').style.display = qual === 'entrar' ? 'block' : 'none';
+      $('form-codigo').style.display = qual === 'codigo' ? 'block' : 'none';
+      $('abas').style.display = qual === 'codigo' ? 'none' : 'flex';
+      $('aba-cadastro').className = qual === 'cadastro' ? 'ativa' : '';
+      $('aba-entrar').className = qual === 'entrar' ? 'ativa' : '';
+      if (qual === 'codigo') $('k-email').textContent = estado.email;
+    }
+    function chamar(rota, corpo) {
+      return fetch(API + rota, {
+        method: 'POST', credentials: 'include',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(corpo)
+      }).then(function (r) {
+        return r.json().catch(function () { return {}; }).then(function (d) {
+          return { ok: r.ok, status: r.status, dados: d || {} };
+        });
+      });
+    }
+    function lerCadastros() {
+      try { return JSON.parse(localStorage.getItem('pub_cadastros') || '{}'); } catch (e) { return {}; }
+    }
+    function iniciarSessao(nome, email) {
+      localStorage.setItem('pub_user', JSON.stringify({ nome: nome, email: email }));
+      window.irPara(destino());
+    }
+
+    // ---- Abas
+    $('aba-cadastro').addEventListener('click', function () { mostrar('cadastro'); });
+    $('aba-entrar').addEventListener('click', function () { mostrar('entrar'); });
+
+    // ---- Cadastro
+    $('form-cadastro').addEventListener('submit', function (ev) {
+      ev.preventDefault(); limpar();
+      var nome = valor('c-nome'), email = valor('c-email').toLowerCase(),
+          num = valor('c-numero'), vinc = $('c-vinculo').value, aceite = $('c-aceite').checked;
+      if (nome.split(/\s+/).length < 2) return erro('Digite seu nome e sobrenome.');
+      if (!EMAIL_USP.test(email)) return erro('Use seu e-mail da USP (terminado em usp.br).');
+      if (num && !/^\d{5,10}$/.test(num)) return erro('O número USP deve ter só dígitos (de 5 a 10).');
+      if (!vinc) return erro('Escolha seu vínculo com a USP.');
+      if (!aceite) return erro('É preciso concordar com o armazenamento dos dados para continuar.');
+      var dados = { nome: nome, email: email, numero_usp: num || null, vinculo: vinc, aceite: true };
+
+      if (!API) {                                   // MODO DE TESTE (sem servidor)
+        var c = lerCadastros();
+        c[email] = { nome: nome, email: email, numeroUsp: num || null, vinculo: vinc, criadoEm: new Date().toISOString() };
+        localStorage.setItem('pub_cadastros', JSON.stringify(c));
+        return iniciarSessao(nome, email);
+      }
+      ocupado(true);
+      chamar('/cadastro', dados).then(function (r) {
+        ocupado(false);
+        if (r.ok) { estado.email = email; mostrar('codigo'); }
+        else erro(r.dados.erro || 'Não foi possível concluir o cadastro. Tente novamente.');
+      }).catch(function () { ocupado(false); erro('Sem conexão com o servidor. Tente novamente.'); });
+    });
+
+    // ---- Já tenho cadastro
+    $('form-entrar').addEventListener('submit', function (ev) {
+      ev.preventDefault(); limpar();
+      var email = valor('e-email').toLowerCase();
+      if (!EMAIL_USP.test(email)) return erro('Use seu e-mail da USP (terminado em usp.br).');
+      if (!API) {                                   // MODO DE TESTE
+        var u = lerCadastros()[email];
+        if (!u) return erro('Não encontrei cadastro com esse e-mail neste navegador. Faça o primeiro acesso.');
+        return iniciarSessao(u.nome, u.email);
+      }
+      ocupado(true);
+      chamar('/entrar', { email: email }).then(function (r) {
+        ocupado(false);
+        if (r.ok) { estado.email = email; mostrar('codigo'); }
+        else erro(r.dados.erro || 'Não foi possível enviar o código. Tente novamente.');
+      }).catch(function () { ocupado(false); erro('Sem conexão com o servidor. Tente novamente.'); });
+    });
+
+    // ---- Código de confirmação
+    $('form-codigo').addEventListener('submit', function (ev) {
+      ev.preventDefault(); limpar();
+      var codigo = valor('k-codigo');
+      if (!/^\d{6}$/.test(codigo)) return erro('O código tem 6 dígitos.');
+      ocupado(true);
+      chamar('/confirmar', { email: estado.email, codigo: codigo }).then(function (r) {
+        ocupado(false);
+        if (r.ok) {
+          var u = r.dados.usuario || {};
+          iniciarSessao(u.nome || '', u.email || estado.email);
+        } else erro(r.dados.erro || 'Código inválido ou expirado.');
+      }).catch(function () { ocupado(false); erro('Sem conexão com o servidor. Tente novamente.'); });
+    });
+    $('reenviar').addEventListener('click', function () {
+      limpar();
+      chamar('/entrar', { email: estado.email }).then(function (r) {
+        if (!r.ok) erro(r.dados.erro || 'Não foi possível reenviar o código.');
+      }).catch(function () { erro('Sem conexão com o servidor.'); });
+    });
+
+    // ---- Início
+    if (!API) $('aviso-teste').style.display = 'block';
+    if (localStorage.getItem('pub_user')) window.irPara(destino());
+  })();
+  </script>
+</body>
+</html>
